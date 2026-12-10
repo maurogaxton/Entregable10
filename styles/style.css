@@ -1,0 +1,65 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    
+}
+
+body {
+  display: flexbox;
+  grid-template-columns: repeat(auto-fill, mimax(480px, 1fr));
+  font-family: Arial, sans-serif;
+  background: #ECDFC6;
+  color: #1A2238;
+  max-width: 480px;
+  padding: 24px;
+  
+}
+
+div{
+  gap: 48px;
+  padding: 8px;
+  border : solid 1px #FF6216;
+  justify-content:space-between;
+  background-color: #1A2238;
+  color:#ECDFC6;
+}
+
+.catalogoItem{
+  display: flex;
+  justify-content:end;
+}
+.catalogoItem input{
+  flex: 1;
+}
+
+.barraForm  {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.btn {
+  background:#FF6216;
+  color: #1A2238;
+  border: none;
+  font-size: medium;
+  padding: 8px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#agregar{
+  background:#ECDFC6;
+  color: #1A2238;
+}
+#mensaje{
+  background-color: #FF6216;
+}
+
+p {
+  padding: 4px;
+  
+}

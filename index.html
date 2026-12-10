@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Entregable 09</title>
+  <link rel="stylesheet" href="styles/style.css" />
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <div>
+    <h1>Entregable 9 - Asincronismo, Promesas y Flujo No Bloqueante</h1>
+  </div>
+  
+  <div>
+    <h2> Ingreso de productos nuevos </h2>
+  </div>
+  
+  <div>
+    <form id="form-catalogo">
+
+      <div class="catalogoItem">
+        <label for="nombre"> Nombre: </label>
+        <input type="text" placeholder="Ej: Te negro La Virginia" required  id="nombre">
+      </div>
+
+      <div class="catalogoItem">
+        <label for="origen">Origen:</label>
+        <input type="text" placeholder="Ej: Argentina" id="origen">
+      </div>
+
+      <div class="catalogoItem">
+        <label for="presentacion">Presentacion:</label>
+        <input type="text" placeholder="Ej: 25 saquitos" id="presentacion">
+      </div>
+
+      <div class="catalogoItem">
+        <label for="precio">Precio: $ </label>
+        <input type="number" min="1" step="500" placeholder="Ej: 1500" required id="precio">
+      </div>
+      <div class="catalogoItem">
+        <label for="stock">Stock: </label>
+        <input type="number" min="0" placeholder="Ej: 5"  id="stock">
+      </div>
+
+      <div class="barraForm">
+        <p id="mensaje"></p>
+        <button class="btn" id="agregar" type="submit"> Agregar </button>
+      </div>
+
+    </form>
+  
+  </div>
+  <div>
+    <h2>Listado de productos</h2>
+  </div>
+  <div id="catalogo"></div>
+
+</body>
+
+</html>
