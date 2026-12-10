@@ -1,15 +1,13 @@
 
 let catalogoPersiste = JSON.parse(localStorage.getItem("catalogoPersiste"))
 
-// Fetch / then / catch
-
 const URL = "/data/productos.json"
 
 // Fetch / async / await con try-catch
 async function obtenerProductos() {
     try {
-        const response = await fetch(URL);
-        let catalogoInicial = await response.json();
+        const response = await fetch(URL)
+        let catalogoInicial = await response.json()
         catalogoPersiste = catalogoInicial
         mostrarCatalogo(catalogoPersiste)
 
@@ -22,29 +20,26 @@ async function obtenerProductos() {
     }
 }
 
-
-
 function esperar(milisegundos) {
     return new Promise(resolve => setTimeout(resolve, milisegundos))
 }
 
 async function cargarConEspera() {
-    const msj = document.querySelector("#mensaje")
-    msj.textContent = "Cargando..."
+    Swal.fire("Cargando")
 
     try {
         // Esperamos 3 segundos
         await esperar(3000)
 
-        msj.textContent = "Catalogo cargado"
+        Swal.fire("Catalogo cargado")
         catalogoPersiste = catalogoPersiste.length > 0 ? catalogoPersiste : catalogoInicial
         mostrarCatalogo(catalogoPersiste)
 
 
         // Para que dé error lo probé borrando el array manualmente desde Application    
     } catch (error) {
-        const msj = document.querySelector("#mensaje")
-        msj.textContent = "Error al cargar, se hará una carga desde base local"
+        
+        Swal.fire("Error al cargar, se hará una carga desde base local")
         obtenerProductos()
     }
 }
@@ -103,9 +98,9 @@ formCatalogo.addEventListener("submit", (e) => {
     formCatalogo.reset()
 
     //Destructuring para manejo de mensaje en DOM
-    const msj = document.querySelector("#mensaje")
+    
     const { id, nombre } = nuevoProducto
-    msj.textContent = "¡Nuevo producto con ID: " + id + " y nombre: " + nombre + " añadido!"
+    Swal.fire("¡Nuevo producto con ID: " + id + " y nombre: " + nombre + " añadido!")
 
     mostrarCatalogo(catalogoPersiste)
 })
@@ -114,44 +109,10 @@ formCatalogo.addEventListener("submit", (e) => {
 function eliminarItem(id, card) {
     const idBuscado = catalogoPersiste.findIndex(i => i.id === id);
     catalogoPersiste.splice(idBuscado, 1);
-    const msj = document.querySelector("#mensaje")
-    msj.textContent = "Producto con ID " + id + " fue eliminado"
+    
+    Swal.fire("Producto con ID " + id + " fue eliminado")
     localStorage.setItem("catalogoPersiste", JSON.stringify(catalogoPersiste))
     mostrarCatalogo(catalogoPersiste)
 }
 
-//Detecta cuando ingresamos algun contenido a los input
-let msjInput
-let inputNombre = document.getElementById("nombre")
-inputNombre.onkeyup = () => {
-    msjInput = document.querySelector("#mensaje")
-    msjInput.textContent = "Ingresando nombre..."
-}
-let inputOrigen = document.getElementById("origen")
-inputOrigen.onkeyup = () => {
-    msjInput = document.querySelector("#mensaje")
-    msjInput.textContent = "Ingresando origen..."
-}
-let inputPresentacion = document.getElementById("presentacion")
-inputPresentacion.onkeyup = () => {
-    msjInput = document.querySelector("#mensaje")
-    msjInput.textContent = "Ingresando presentacion..."
-}
-let inputPrecio = document.getElementById("precio")
-inputPrecio.onkeyup = () => {
-    msjInput = document.querySelector("#mensaje")
-    msjInput.textContent = "Ingresando precio..."
-}
-inputPrecio.onchange = () => {
-    msjInput = document.querySelector("#mensaje")
-    msjInput.textContent = "Ingresando precio..."
-}
-let inputStock = document.getElementById("stock")
-inputStock.onkeyup = () => {
-    msjInput = document.querySelector("#mensaje")
-    msjInput.textContent = "Ingresando stock..."
-}
-inputStock.onchange = () => {
-    msjInput = document.querySelector("#mensaje")
-    msjInput.textContent = "Ingresando stock..."
-}
+
