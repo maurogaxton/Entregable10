@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "nombre": "Te negro La Virginia",
+    "origen": "Argentina",
+    "presentacion": "25 saquitos",
+    "precio": 1500,
+    "stock": 15
+  },
+  {
+    "id": 2,
+    "nombre": "Te verde Taragüi",
+    "origen": "Argentina",
+    "presentacion": "25 saquitos",
+    "precio": 1850,
+    "stock": 25
+  },
+  {
+    "id": 3,
+    "nombre": "Te Earl Grey Twinings",
+    "origen": "Reino Unido",
+    "presentacion": "25 saquitos",
+    "precio": 6500,
+    "stock": 8
+  },
+  {
+    "id": 4,
+    "nombre": "Te rojo Pu-Erh Inti Zen",
+    "origen": "China",
+    "presentacion": "15 saquitos",
+    "precio": 4200,
+    "stock": 5
+  },
+  {
+    "id": 5,
+    "nombre": "Te en hebras Chai Saint Gottard",
+    "origen": "India",
+    "presentacion": "50 gramos",
+    "precio": 3000,
+    "stock": 4
+  }
+]
